@@ -13,6 +13,28 @@ Layers in LSTM architecture consist of recurrent computational units called memo
   <b>LSTM cell</b><br>
 </p>
 
+
+
+
+
+
+### LSTM gates: 
+The idea behind having a gate is to learn when to open and close access to the error flow within each memory cell. The sigmoid function is used to give only positive values which then make it possible to decide whether to keep or ignore a feature. By multiplying the gate output point-wise by a state, information is deleted (output of gate = 0) or kept (output of gate = 1). When the output of the gate is zero, the gate is blocking everything. An output of one means that everything is being allowed to pass
+through.
+
+### 1. Forget gate (reset): 
+Has a one-layer neural network and decides what information to discard from the cell. Its inputs are the output of the previous LSTM block (ht􀀀1) and Xt (the current input). Xt and ht􀀀1 are concatenated in one vector and then squashed in a sigmoid function, meaning any number will get squashed to values between 0 and 1. After that, the memory flow goes through a piece-wise summation with the old memory state Ct􀀀1 to merge the old and new memory.
+
+### 2. Input gate (write): 
+Also called ignoring gate. It decides which values from the input will update the memory state. The concatenated vector between the previously hidden state ht􀀀1 and the new input xt then goes into several sigmoid and hyperbolic functions.
+
+### 3. Output gate (read): 
+Decides the cell outputs based on input and the memory of the cell. This cell is responsible for generating the final output of this LSTM unit, the concatenated vector Xt and ht􀀀1 squashed again in a sigmoid function. The output is called “selected value.” This goes into piece-wise multiplication with the result of the new state, which has already been squashed through a _tanh _function (new state candidate value). The final product of this process is new hidden state ht.
+
+![LSTMmove](https://user-images.githubusercontent.com/19285953/59159689-d0f29b80-8acd-11e9-84b1-b5f3ca84af1a.gif)
+
+
+
 # Implementation
 ### 1. Data Base conversion: 
 The database was imported and transformed into .csv files using DB Browser for SQLite (https://sqlitebrowser.org/). The database can be found here: https://nextcloud.os.in.tum.de/s/panda_v3
@@ -37,14 +59,14 @@ Indexing will take couple of minutes and after its done, these libraries should 
 
 
 ## 3. Extract both features and labels:
-Run the _Data_preparation.py_ file to extract both features and labels, this process takes on average 91 hours.
-In the end, 2 files (56_features and 56_labels) will be saved. Note that the length of features and labels vectors can be change by changing the value of **maxlen** in line 165.
+Run the _Data_preparation.py_ file to extract both features and labels, this process takes on average 90 to 130 hours depending on the vector length and the CPU specifications.
+In the end, 2 files (56_features and 56_labels) will be saved. Note that the length of features and labels vectors can be changed by editing the value of **maxlen** in line 165.
 
 
 ## 4. Network definition
-LSTM’s input shape argument expects a three-dimensional array as an input in this order: Samples, timestamps and features. That is why a new dimension to the numpy array is needed. The features array is expanded to a two-dimensional array by assigning the timesteps to the first dimension and second dimension to the features. In this context, fifty-six time-steps and one feature at each time-step is represented by the notation: (56,1). As illustrated in Figure 6.4, each batch consists of a predefined number (=n) of task-sets. At the first time-step, the first feature of the first batch is relayed to the respective cell (cell 1) in the
+LSTM’s input shape argument expects a three-dimensional array as an input in this order: Samples, timestamps and features. That is why a new dimension to the numpy array is needed. The features array is expanded to a two-dimensional array by assigning the timesteps to the first dimension and second dimension to the features. In this context, fifty-six time-steps and one feature at each time-step are represented by the notation: (56,1). As illustrated in Figure below, each batch consists of a predefined number (=n) of task-sets. At the first time-step, the first feature of the first batch is relayed to the respective cell (cell 1) in the
 layer. Analog, the 2nd, 3rd, ..., 56th feature is then sent from the respective batches at the respective time-step. Several samples are not defined, so that the model cannot be constrained with the dimension of the current data-set. The data-set set was split into a training-set (70%) and test-set (30%) for validation.
-![layer](https://user-images.githubusercontent.com/19285953/59125644-85d56d00-8995-11e9-84f2-cbbb3bb1ac94.png)
+![model](https://user-images.githubusercontent.com/19285953/59159902-61ca7680-8ad0-11e9-8e28-2ad8ada5e34f.gif)
 <p align="center">
   <b>The graphical representation of the model</b><br>
 </p>
