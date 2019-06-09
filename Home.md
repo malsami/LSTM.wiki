@@ -4,7 +4,7 @@
 
 # Theoretical Foundation
 
-LSTM is a special type of RNN that remedies the vanishing gradient problem first introduced in 1997. It replaces neurons with memory cells to achieve long-term dependencies [92]. Compared to RNN, LSTMs have a similar structure, but instead of only having one sigmoid layer to be activated, they have four neural networks interacting with each other. 
+LSTM is a special type of RNN that remedies the vanishing gradient problem first introduced in 1997. It replaces neurons with memory cells to achieve long-term dependencies. Compared to RNN, LSTMs have a similar structure, but instead of only having one sigmoid layer to be activated, they have four neural networks interacting with each other. 
 
 Layers in LSTM architecture consist of recurrent computational units called memory blocks or memory cells. Each memory cell has four components: an input gate, forget gate, output gate, and cell weights. This structure enables the previous activation of the prior timestamp to be used as a context to formulate a more accurate output. This unique architectural design of LSTM overcomes the vanishing gradient problem.
  ![LSTM](https://user-images.githubusercontent.com/19285953/58881450-c8384900-870c-11e9-8562-3c12de134cdc.png)
@@ -47,7 +47,7 @@ The database was imported and transformed into .csv files using DB Browser for S
 Copy the extracted .csv files into the same directory where the project is located.
 
 
-Indexing will take couple of minutes and after its done, these libraries should be installed by typing **pip install (library name & version)** into the terminal:
+Indexing will take a couple of minutes and after it is done, these libraries should be installed by typing **pip install (library name & version)** into the terminal:
 * cuDNN 7.5 (only if using GPU)
 * Keras 2.2.4
 * Pandas 0.24.2
@@ -73,7 +73,7 @@ layer. Analog, the 2nd, 3rd, ..., 56th feature is then sent from the respective 
 To train the model run _CuDNNLSTM.py_ and if when using a cpu, CuDNNLSTM should be replaced by LSTM:
 ![Cu](https://user-images.githubusercontent.com/19285953/59126245-29734d00-8997-11e9-9648-4529eb4be7ae.gif)
 
-By the end of this step, both the trained model and its log file will be saved. To visualize the results using tensorboard, type **tensorboard --logdir=logs/** into the trerminal:
+By the end of this step, both the trained model and its log file will be saved. To visualize the results using tensorboard, type **tensorboard --logdir=logs/** into the terminal:
   
 ![tensorboard](https://user-images.githubusercontent.com/19285953/59126890-c4205b80-8998-11e9-8768-b75b2c65e689.gif)
 
@@ -84,7 +84,7 @@ By running _Plotting.py_ a modle.jpg picture will be generated to give a better 
 After training the model, it is necessary to evaluate accuracy by running _Evaluation.py_. Usually, the evaluation happens on the test data split. The Scikit-learn framework provides 3 APIs to evaluate the quality of the model prediction: The estimator score method, scoring parameter, and metric functions. Metric functions were implemented here, and different performance classifications were measured. One way to explicitly illustrate the estimates is the confusion matrix. The matrix labels an output of negative vs. positive values; here, positive/negative implies whether the result of a task-set has been correctly predicted.
 
 ## 7. Prediction:
-By running the _prediction.py_ on the saved model, a Predicion_results.csv file will be generated with three columns: TaskSet_ID, actual value and predicted value.
+By running the _prediction.py_ on the saved model, a Predicion_results.csv file will be generated with three columns: TaskSet_ID, actual value, and predicted value.
 
 ## 8. Optimization:  
 Dealing with overfitting is an important issue as overfitting decreases prediction accuracy. Multiple steps were taken to address the overfitting of this model. The success of the neural network model depends on multiple points joined together to tune the model:
@@ -92,4 +92,18 @@ Dealing with overfitting is an important issue as overfitting decreases predicti
 1. The data presented
 1. Optimization parameters and hyperparameters
 
-Only the first and the third points were considered. In _parallel_search.py_ different values can be changed to change both the structure and the hyperparemeters. All models and their log files will be saved, a csv file is saved also to clarify the combinations used. 
+Only the first and third points were considered. In _parallel_search.py_ file, the easy-to-implement, widely-used **parallel search** approach is used by generating a grid of different combinations of parameter values. Each combination results in a specific model, which is then saved along with the log file containing classification reports and graph structures. Each model is then evaluated by visualizing the results in Tensorboard. The combination that achieves the best result is then selected. The following parameters were adjusted: 
+* LSTM network numbers.
+* Size of LSTM.
+* The number of dense layers.
+* Size of dense layer.
+* The number of epochs: set to 200, but early stopping (i.e., training stops if the validation loss starts to increase again) is implemented.
+* Batch size.
+* Dropout ratio.
+* Learning rate.
+
+All combinations are saved and exported as a .csv file after each run. 
+
+
+
+
