@@ -77,7 +77,7 @@ By the end of this step, both the trained model and its log file will be saved. 
   
 ![tensorboard](https://user-images.githubusercontent.com/19285953/59126890-c4205b80-8998-11e9-8768-b75b2c65e689.gif)
 
-## 5. PLotting the Model:
+## 5. Plotting the Model:
 By running _Plotting.py_ a modle.jpg picture will be generated to give a better understanding of the built model.
 
 ## 6. Evaluation:
