@@ -71,7 +71,8 @@ layer. Analog, the 2nd, 3rd, ..., 56th feature is then sent from the respective 
   <b>The graphical representation of the model</b><br>
 </p>
 To train the model run _CuDNNLSTM.py_ and if when using a cpu, CuDNNLSTM should be replaced by LSTM:
-![Cu](https://user-images.githubusercontent.com/19285953/59126245-29734d00-8997-11e9-9648-4529eb4be7ae.gif)
+
+![Cu](https://user-images.githubusercontent.com/19285953/59426904-a8beb180-8dd9-11e9-8e21-f638dd7811a1.gif)
 
 By the end of this step, both the trained model and its log file will be saved. To visualize the results using tensorboard, type **tensorboard --logdir=logs/** into the terminal:
   
